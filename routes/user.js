@@ -6,9 +6,9 @@ const userRouter = express.Router()
 userRouter.post('/', async (req, res) => {
     try {
         const { username, password, address } = req.body
-        const existingUser = UserModel.find({ username })
+        const existingUser = await UserModel.findOne({username})
         if (existingUser) {
-            return res.status(200).json({ response: "user exists" })
+            return res.status(409).json({ response: "user exists" })
         } else {
             const createUser = new UserModel({
                 username,
@@ -19,7 +19,7 @@ userRouter.post('/', async (req, res) => {
             return res.status(201).json({ response: postResponse })
         }
     } catch (error) {
-        return res.status(404).json({ response: error })
+        return res.status(500).json({ response: error.message })
     }
 })
 
