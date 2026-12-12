@@ -8,7 +8,7 @@ http:
   url: http://localhost:9000/api/
   auth:
     type: bearer
-    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2YjFkNDNkMTIyNTgxZmM1NDRmZTc0YzYiLCJ1c2VybmFtZSI6ImFsaWNlQGdtYWlsLmNvbSIsImlhdCI6MTc5NzA4NDkyOCwiZXhwIjoxNzk3MTcxMzI4fQ.OBSFzC2pOjdiEdkhbzef1nIaa2O1-uQjXckg1xbls9Q
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2YjFkNmI3YTZkYWVjN2U3NTdkODU4MWMiLCJ1c2VybmFtZSI6ImFsaWNlQGdtYWlsLmNvbSIsImlhdCI6MTc5NzA5MDM2OSwiZXhwIjoxNzk3MTc2NzY5fQ.NCPhQX5qA_l_5g-ZG0HJ19UA0rtTB4_-OxuBG7IuvZU
 
 settings:
   encodeUrl: true
