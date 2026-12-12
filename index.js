@@ -13,7 +13,7 @@ connectDatabase()
 
 app.use(express.json())
 app.use(helmet())
-app.use(morgan("short"))
+app.use(morgan("common"))
 
 app.use('/api/user',userRouter)
 
