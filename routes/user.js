@@ -1,6 +1,6 @@
 import express from "express"
 import { UserModel } from "../models/User.js"
-
+import bcrypt from "bcrypt"
 const userRouter = express.Router()
 
 userRouter.post('/', async (req, res) => {
@@ -12,7 +12,7 @@ userRouter.post('/', async (req, res) => {
         } else {
             const createUser = new UserModel({
                 username,
-                password,
+                password: await bcrypt.hash(password, 10),
                 address,
             })
             const postResponse = await createUser.save()

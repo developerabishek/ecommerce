@@ -10,7 +10,7 @@ http:
     type: json
     data: |-
       {
-        "username":"bob",
+        "username":"bob4",
         "password":"bob@123",
         "address":"123 Bruno city, Brunoland"
       }
