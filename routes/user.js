@@ -1,7 +1,10 @@
+// contains register and login functionality
 import express from "express"
 import { UserModel } from "../models/User.js"
 import bcrypt from "bcrypt"
 import Joi from "joi"
+import jwt from "jsonwebtoken"
+
 const userRouter = express.Router()
 
 const requestUserSchema = Joi.object({
@@ -10,13 +13,13 @@ const requestUserSchema = Joi.object({
     address: Joi.string().required().min(5)
 })
 
-userRouter.post('/', async (req, res) => {
+userRouter.post('/register', async (req, res) => {
     try {
         const requestBody = req.body
         const validator = requestUserSchema.validate(requestBody)
 
         if (validator.error) {
-            res.status(400).json({ response: validator.error.details[0].message })
+            return res.status(400).json({ response: validator.error.details[0].message })
         }
 
         const un = requestBody.username
@@ -31,12 +34,37 @@ userRouter.post('/', async (req, res) => {
                 password: await bcrypt.hash(requestBody.password, 10),
                 address: requestBody.address,
             })
-            const postResponse = await createUser.save()
-            return res.status(201).json({ response: postResponse })
+            await createUser.save()
+            const token = jwt.sign({_id: createUser._id, username: createUser.username}, process.env.JWT_SECRET_KEY, { expiresIn:"1d" })
+
+            return res.status(201).json({ response: token })
         }
     } catch (error) {
         return res.status(500).json({ response: error.message })
     }
 })
 
+const loginUserSchema = Joi.object({
+    username: Joi.string().required().email(),
+    password: Joi.string().required().min(8).max(24)
+})
+
+userRouter.post('/login', async (req,res)=>{
+    const requestBody = req.body
+    const validator = loginUserSchema.validate(requestBody)
+    if(validator.error){
+        return res.status(401).json({response: validator.error.details[0].message})
+    }
+    const matchedCredentials = await UserModel.findOne({username: requestBody.username})
+    if(!matchedCredentials){
+        return res.status(401).json({response:"invalid credentials"})
+    }else{
+        const validPassword = await bcrypt.compare(requestBody.password, matchedCredentials.password)
+        if(!validPassword){
+            return res.status(401).json({response:"invalid credentials"})
+        }
+        const token = jwt.sign({_id: matchedCredentials._id, username: matchedCredentials.username}, process.env.JWT_SECRET_KEY, { expiresIn:"1d" })
+        return res.status(200).json({ response: token })
+    }
+})
 export { userRouter }

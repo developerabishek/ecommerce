@@ -1,0 +1,18 @@
+info:
+  name: getAll
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: http://localhost:9000/api/
+  auth:
+    type: bearer
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2YjFkNDNkMTIyNTgxZmM1NDRmZTc0YzYiLCJ1c2VybmFtZSI6ImFsaWNlQGdtYWlsLmNvbSIsImlhdCI6MTc5NzA4NDkyOCwiZXhwIjoxNzk3MTcxMzI4fQ.OBSFzC2pOjdiEdkhbzef1nIaa2O1-uQjXckg1xbls9Q
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
