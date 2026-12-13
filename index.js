@@ -20,7 +20,7 @@ app.use('/api/user',userRouter)
 app.get('/api',authorizeMiddleware, async (req,res) => {
     const username = req.user.username
     const id = req.user._id
-    res.status(200).json({response: `hello ${username}`})
+    res.status(200).json({response: `hello ${username} - ${id}`})
 })
 
 app.listen(process.env.PORT, () => console.log(`server running on port ${process.env.PORT}`))
