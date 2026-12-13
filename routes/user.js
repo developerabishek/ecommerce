@@ -1,4 +1,4 @@
-// contains register and login functionality
+// contains login, register and logout functionality
 import express from "express"
 import { UserModel } from "../models/User.js"
 import bcrypt from "bcrypt"
