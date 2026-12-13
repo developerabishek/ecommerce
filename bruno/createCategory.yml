@@ -1,0 +1,26 @@
+info:
+  name: createCategory
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: http://localhost:9000/api/category
+  body:
+    type: multipart-form
+    data:
+      - name: name
+        type: text
+        value: Watch
+      - name: productImage
+        type: file
+        value:
+          - images/watch.png
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

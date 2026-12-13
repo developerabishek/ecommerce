@@ -6,6 +6,8 @@ import { connectDatabase } from "./db/config.js"
 import { userRouter } from "./routes/user.js"
 import { authorizeMiddleware } from "./middlewares/authorize.js"
 import cookieParser from "cookie-parser"
+import { categoryRouter } from "./routes/category.js"
+
 const app = express()
 configDotenv({ quiet: true })
 
@@ -23,5 +25,7 @@ app.get('/api',authorizeMiddleware, async (req,res) => {
     const id = req.user._id
     res.status(200).json({response: `hello ${username} - ${id}`})
 })
+
+app.use('/api/category', categoryRouter)
 
 app.listen(process.env.PORT, () => console.log(`server running on port ${process.env.PORT}`))
