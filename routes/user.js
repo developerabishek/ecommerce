@@ -37,7 +37,14 @@ userRouter.post('/register', async (req, res) => {
             await createUser.save()
             const token = jwt.sign({_id: createUser._id, username: createUser.username}, process.env.JWT_SECRET_KEY, { expiresIn:"1d" })
 
-            return res.status(201).json({ response: token })
+            res.cookie("token", token, {
+            httpOnly: true,
+            secure: true,
+            sameSite: "strict",
+            maxAge: 24 * 60 * 60 * 1000
+            })
+
+            return res.status(201).json({ response: "user created successfully" })
         }
     } catch (error) {
         return res.status(500).json({ response: error.message })
@@ -64,7 +71,23 @@ userRouter.post('/login', async (req,res)=>{
             return res.status(401).json({response:"invalid credentials"})
         }
         const token = jwt.sign({_id: matchedCredentials._id, username: matchedCredentials.username}, process.env.JWT_SECRET_KEY, { expiresIn:"1d" })
-        return res.status(200).json({ response: token })
+        // Added below code before return res.send in register and login
+        res.cookie("token", token, {
+            httpOnly: true,
+            secure:true,
+            sameSite: "strict",
+            maxAge: 24 * 60 * 60 * 1000
+        })
+        return res.status(200).json({ response: "user logged in" })
     }
+})
+
+userRouter.post('/logout', (req,res)=>{
+    res.clearCookie("token", {
+        httpOnly: true,
+        sameSite: "strict"
+    })
+
+    res.status(200).json({response:"user logged out "})
 })
 export { userRouter }

@@ -5,13 +5,14 @@ import morgan from "morgan"
 import { connectDatabase } from "./db/config.js"
 import { userRouter } from "./routes/user.js"
 import { authorizeMiddleware } from "./middlewares/authorize.js"
-
+import cookieParser from "cookie-parser"
 const app = express()
 configDotenv({ quiet: true })
 
 connectDatabase()
 
 app.use(express.json())
+app.use(cookieParser())
 app.use(helmet())
 app.use(morgan("common"))
 
