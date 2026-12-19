@@ -5,13 +5,13 @@ import { categoryModel } from "../models/Category.js";
 
 const categoryRouter = express.Router();
 
-// Create folder if it doesn't exist
 if (!fs.existsSync("upload/category")) {
   fs.mkdirSync("upload/category", { recursive: true });
 }
 
 const storage = multer.diskStorage({
   destination: (req, file, cb) => {
+    // null stands for error
     cb(null, "upload/category");
   },
 
@@ -23,6 +23,7 @@ const storage = multer.diskStorage({
 const upload = multer({
   storage: storage,
   limits: {
+    // limiting to 2mb of file
     fileSize: 2 * 1024 * 1024,
   },
 });
